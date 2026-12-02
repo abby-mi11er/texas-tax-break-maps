@@ -177,8 +177,8 @@ const HOW = [
 ];
 const tot = F["contracts FY2020-2027 (LBB)"];
 
-$("title").textContent = `${F["no-bid share of contracts, all"]}% of TEA contracts since 2020 were No Bid and they hold ${F["no-bid share of value, all"].toFixed(0)}% of the dollars.`;
-$("lede").textContent = `TEA had ${n0(tot)} contracts in force between fiscal years 2020 and 2027, worth ${mn(F["value FY2020-2027 (LBB current value)"])}. Most no-bid dollars went to deals with other government bodies, led by the Higher Education Coordinating Board, the Department of Information Resources and regional education service centers; leaving those out, ${F["no-bid share of contracts, excluding government-to-government"]}% of contracts and ${F["no-bid share of value, excluding government-to-government"]}% of dollars were not bid. Emergency no-bid buying spiked in 2020–2022 under the COVID-19 disaster declaration.`;
+$("title").textContent = `${F["no-bid share of contracts, all"]}% of TEA contracts since 2020 were no-bid, and they hold ${F["no-bid share of value, all"].toFixed(0)}% of the dollars.`;
+$("lede").textContent = `TEA had ${n0(tot)} contracts in force between fiscal years 2020 and 2027, worth ${mn(F["value FY2020-2027 (LBB current value)"])}. Most no-bid dollars went to deals with other government bodies, led by the Higher Education Coordinating Board, the Department of Information Resources and regional education service centers; leaving those out, ${F["no-bid share of contracts, excluding government-to-government"]}% of contracts and ${F["no-bid share of value, excluding government-to-government"]}% of dollars were no-bid. Emergency no-bid buying spiked in 2020–2022 under the COVID-19 disaster declaration.`;
 $("figs").innerHTML = [
   [`${F["no-bid share of contracts, all"]}%`, `of contracts not bid (${F["no-bid share of value, all"]}% of dollars)`],
   [`${F["no-bid share of contracts, excluding government-to-government"]}%`, `not bid, leaving out deals with other governments (${F["no-bid share of value, excluding government-to-government"]}% of dollars)`],
