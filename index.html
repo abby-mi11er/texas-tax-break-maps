@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texas Business Tax Breaks and School Finance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181d);--panel:light-dark(#f6f7f9,#1b2027);--ink:light-dark(#16202b,#eef1f4);--ink2:light-dark(#55606d,#a3adb8);--line:light-dark(#d9dee5,#313a45);--accent:light-dark(#1b64be,#6aabf1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px max(5vw,16px) 56px}
+h1{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+p{color:var(--ink2);max-width:68ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;color:var(--ink);text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
+a.card b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:19px;font-weight:600;margin-bottom:4px;color:var(--accent)}
+a.card span{color:var(--ink2);font-size:14.5px}
+h2{font-size:14px;font-weight:600;color:var(--ink2);margin:30px 0 10px}
+.note{font-size:13.5px;color:var(--ink2);margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Texas business tax breaks and school finance</h1>
+  <p>Interactive maps and one-page summaries built from Texas Comptroller, Legislative Budget Board and Texas Education Agency data, December 2026.</p>
+  <h2>Maps</h2>
+  <div class="grid">
+    <a class="card" href="county-map.html"><b>Business property school tax, by county</b><span>Today, if no breaks existed, and year by year to 2035 as Chapter 313 agreements run out.</span></a>
+    <a class="card" href="district-map.html"><b>Business property school tax, by school district</b><span>The same three views for each of Texas' 1,013 school districts.</span></a>
+  </div>
+  <h2>One-pagers</h2>
+  <div class="grid">
+    <a class="card" href="economic-development-one-pager.html"><b>Business tax breaks</b><span>Agreements in force, what they cost school taxes, how long they run, when they end, and FY2026 state agency spending.</span></a>
+    <a class="card" href="education-one-pager.html"><b>TEA contracts</b><span>No Bid shares by year, contracts that jumped 10% or more, one-time $1 million purchases, and bills filed on TEA.</span></a>
+  </div>
+  <p class="note">Each page lists its sources and caveats at the bottom.</p>
+</div>
+</body>
+</html>

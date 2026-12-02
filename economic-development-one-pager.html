@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texas Business Tax Breaks One-Pager</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE work: a policy one-pager for colleagues, matching the two map pages (same type and blues)
+   IDEA a printed fact sheet: finding as the title, four figures, then one chart per question asked
+   PICTURE the two rings (how many deals; what the priced ones cost), then the 10-year end-date strip
+   COLOUR white ground, near-black ink, the validated categorical slots; one colour per program everywhere
+   TYPE Space Grotesk for titles and figures + Inter for text
+   LAYOUT laptop: title and figures across the top, rings side by side, lengths beside end dates, agency bars full width; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181d);--panel:light-dark(#f6f7f9,#1b2027);--ink:light-dark(#16202b,#eef1f4);--ink2:light-dark(#55606d,#a3adb8);--line:light-dark(#d9dee5,#313a45);
+ --c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--c8:light-dark(#ec4647,#eb6263);--gray:light-dark(#9aa3ad,#6b7480);
+ --display:"Space Grotesk","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:30ch}
+h2{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 10px;max-width:72ch}
+.lede{color:var(--ink2);font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px}
+.fig1{border-top:3px solid var(--ink);padding-top:8px}
+.fig1 b{display:block;font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:14px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.sub{font-size:14px;color:var(--ink2);margin-bottom:12px}
+.ring{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:430px){.ring{grid-template-columns:minmax(0,1fr)}.ring svg{max-width:220px;margin:0 auto}}
+.ring svg{width:100%;height:auto;display:block}
+.ring path{stroke:var(--panel);stroke-width:2;cursor:default}
+.ring path:hover{opacity:.85}
+.key{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:7px}
+.key li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+.key b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.key em{font-style:normal;color:var(--ink2);font-size:13px;display:block}
+.note{font-size:13.5px;color:var(--ink2);margin-top:12px}
+.len{display:grid;gap:12px}
+.len .row{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:22px;background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:4px}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ends{display:grid;gap:14px}
+.ends .row{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:end;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;height:56px;align-items:end}
+.cols div{border-radius:3px 3px 0 0;position:relative;min-height:1px}
+.cols div span{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.3}
+.yrs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;font-size:12px;color:var(--ink2);text-align:center}
+@media(max-width:520px){.yrs span:nth-child(even){visibility:hidden}.cols div span{display:none}.ends .row,.len .row{grid-template-columns:minmax(0,1fr) 4.5em}.ends .row>:first-child,.len .row>:first-child{grid-column:1/-1}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:6px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;transform:translateY(1px)}
+.ag{display:grid;gap:6px}
+.ag .row{display:grid;grid-template-columns:minmax(9em,18em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:13.5px}
+.ag .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stack{display:flex;height:16px;gap:2px}
+.stack div{height:100%;min-width:0}
+.stack div:first-child{border-radius:3px 0 0 3px}.stack div:last-child{border-radius:0 3px 3px 0}
+@media(max-width:600px){.ag .row{grid-template-columns:minmax(0,1fr) 4.5em}.ag .name{grid-column:1/-1;white-space:normal}}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.fine{font-size:14px;color:var(--ink2)}
+.fine ul{padding-left:20px;margin:6px 0 12px;max-width:80ch}
+.fine li{margin:4px 0}
+.fine h3{font-size:14px;color:var(--ink);margin:14px 0 4px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:13px;z-index:20;max-width:260px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="title">Texas business tax breaks</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+  <section class="figs" id="figs" aria-label="Key figures"></section>
+
+  <section class="two">
+    <div class="panel">
+      <h2 id="h-count">Most deals are city and county agreements</h2>
+      <div class="sub">Business tax break agreements in force in fiscal year 2026 (Sept. 2025 – Aug. 2026), by program</div>
+      <div class="ring"><svg id="pie-count" viewBox="0 0 200 200" role="img" aria-label="Ring chart of agreements by program"></svg><ul class="key" id="key-count"></ul></div>
+      <p class="note">Cities make Chapter 380 deals and counties make Chapter 381 deals (grants, loans or tax rebates). Cities, counties and special districts grant Chapter 312 abatements. School districts made Chapter 313 limitations until 2022 and now make JETI agreements.</p>
+    </div>
+    <div class="panel">
+      <h2 id="h-dollars">Only school-tax breaks have a yearly price</h2>
+      <div class="sub">School district tax removed by each break, tax year 2025 (the levy that pays for school year 2025-26)</div>
+      <div class="ring"><svg id="pie-dollars" viewBox="0 0 200 200" role="img" aria-label="Ring chart of school tax removed by break"></svg><ul class="key" id="key-dollars"></ul></div>
+      <p class="note" id="dollar-note"></p>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="panel">
+      <h2>Most agreements run about ten years</h2>
+      <div class="sub">Length of each agreement in years: bar = median, black tick = average</div>
+      <div class="len" id="len"></div>
+      <p class="note" id="len-note"></p>
+    </div>
+    <div class="panel">
+      <h2 id="h-ends">When they end, 2026 to 2035</h2>
+      <div class="sub">Agreements reaching their end date each year; each row has its own scale</div>
+      <div class="ends" id="ends"></div>
+      <div class="ends" style="margin-top:4px" aria-hidden="true"><div class="row"><span></span><div class="yrs" id="yrs"></div><span class="num" style="font-size:12px;color:var(--ink2)">later</span></div></div>
+      <p class="note" id="ends-note"></p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="h-ag">Where state agencies spent money in fiscal year 2026</h2>
+    <div class="sub" id="ag-sub"></div>
+    <div class="ag" id="ag-all"></div>
+    <div class="legend" id="ag-legend"></div>
+    <div class="ag" id="ag"></div>
+    <details><summary>All figures as tables</summary><div class="scroll"><table id="t-ag"></table></div><div class="scroll"><table id="t-ends"></table></div></details>
+  </section>
+
+  <section class="fine">
+    <h2 style="color:var(--ink)">Notes and sources</h2>
+    <h3>Counting agreements</h3>
+    <ul id="notes-count"></ul>
+    <h3>Dollars</h3>
+    <ul>
+      <li>Dollars are school district tax only: the value each break removed from the 2025 tax roll times the district's 2025 tax rate (maintenance and operations plus debt). They match the "If no breaks existed" map.</li>
+      <li>Tax abatements and Chapter 380/381 agreements reduce city and county taxes, not school taxes. A school district may not enter a tax abatement on or after September 1, 2001 (Tax Code §312.002(f)). <span id="cc-note"></span></li>
+      <li>JETI, the Chapter 313 replacement enacted in 2023 (Gov't Code Ch. 403), removed no value in 2025 by school districts' own reports.</li>
+    </ul>
+    <h3>Lengths and end dates</h3>
+    <ul>
+      <li>Chapter 312, 380 and 381: from each agreement's effective and expiration dates in the Comptroller's registries. Chapter 312 uses active abatements only. Chapter 380/381 deals listing 31 Dec 2078 are counted as in force but left out of lengths and end years.</li>
+      <li>Chapter 313: the limitation period, first to last tax year, as written in each original agreement. Agents read the agreements in full. End years come from the cost report each district filed in 2025.</li>
+      <li>Registries are self-reported by local governments, and amended agreements can change end dates.</li>
+    </ul>
+    <h3>Agency spending</h3>
+    <ul id="notes-ag"></ul>
+    <h3>Sources</h3>
+    <ul>
+      <li>Texas Comptroller, Local Development Agreement Database: Chapter 312 abatement registry and Chapter 380/381 registry (downloaded 1 Dec 2026).</li>
+      <li>Texas Comptroller, Chapter 313 agreement documents and 2025 cost data reports; JETI current agreements page.</li>
+      <li>Texas Comptroller, 2025 School District Property Value Study (school district self-report, final).</li>
+      <li>Texas Comptroller, expenditures by agency, appropriated fund and object, FY2026 (Transparency "Where the Money Goes"); FY2026 Annual Cash Report, Table 15.</li>
+      <li>Built 2 December 2026.</li>
+    </ul>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+{
+const D = {"built":"2026-12-02","fiscal_year":"FY2026 = 1 Sep 2025 to 31 Aug 2026","ch380_placeholder_end_date":{"date":"2078-12-31","agreements":1060,"city":942,"county":118},"in_force_fy2026_counts":{"Chapter 380 agreements (cities)":3761,"Chapter 381 agreements (counties)":554,"Chapter 312 tax abatements (cities, counties, special districts)":587,"Chapter 313 school value limitations":379,"JETI school value limitations":21},"in_force_notes":{"312":"635 abatements are marked Active in the Comptroller registry; 587 of them have effective and expiration dates spanning FY2026.","380/381":"All 4,447 agreements in the registry are marked Active; 4,315 have dates spanning FY2026.","313":"Agreements whose 2025 cost report shows a value limitation in tax year 2025 (agreements still in their limitation period).","JETI":"Agreements listed on the Comptroller's JETI current agreements page (the Chapter 313 replacement, Gov't Code Ch. 403)."},"school_tax_dollars_tax_year_2025":{"Chapter 313 value limitations":694514969.64135,"Freeport exemption":543813414.7680802,"Pollution control exemption":189448161.48227918,"Medical/biomedical, energy storage and goods-in-transit exemptions":24224897.50325553,"JETI":0.0},"city_county_dollars_note":"Chapter 312 abatements: 8 of 1,392 registry records list a dollar value. Chapter 380/381: 1,896 of 4,447 records list a total agreement amount ($36.3 billion over the agreements' lives, not by year and not split by tax).","average_length_years":{"Chapter 312 tax abatements":{"mean":8.9,"median":10.0,"n":634,"basis":"active abatements, effective to expiration date"},"Chapter 380 agreements (cities)":{"mean":9.7,"median":8.7,"n":2932,"basis":"effective to expiration date in the registry; agreements listing 31 Dec 2078 (no fixed end) left out"},"Chapter 381 agreements (counties)":{"mean":10.8,"median":10.0,"n":455,"basis":"effective to expiration date in the registry; agreements listing 31 Dec 2078 (no fixed end) left out"},"Chapter 313 value limitations":{"mean":9.7,"median":10.0,"n":431,"basis":"limitation period, first to last tax year, as stated in each original agreement (read in full by agents)"}},"ending_by_year":{"years":[2026,2027,2028,2029,2030,2031,2032,2033,2034,2035],"series":{"Chapter 312 tax abatements":[127,115,76,75,55,39,25,34,21,31],"Chapter 380 agreements (cities)":[520,505,320,220,177,154,154,103,113,107],"Chapter 381 agreements (counties)":[76,45,34,32,30,26,27,18,28,25],"Chapter 313 value limitations":[28,21,30,55,50,50,48,49,28,5]},"basis":"Calendar year of the expiration date (312, 380, 381); last tax year with a value limitation in the 2025 cost report (313)."},"ending_after_2035":{"Chapter 312 tax abatements":36,"Chapter 380 agreements (cities)":474,"Chapter 381 agreements (counties)":92},"objects_moved_to_contracted_services":{"7206":"Service Fee Paid to the Lottery Operator","7272":"Hazardous Waste Disposal Services","7274":"Temporary Employment Agencies","7277":"Cleaning Services","7278":"Placement Services","7280":"Client-Worker Services","7281":"Advertising Services","7284":"Data Processing Services","7285":"Computer Services-Statewide Technology Center","7286":"Freight/Delivery Service","7292":"DIR Payments to Statewide Technology Center","7299":"Purchased Contracted Services"},"agency_spending_esa_row":270131141.64,"agency_spending_unmapped_objects":{"rows":0,"amount":0.0,"objects":[]},"agency_spending_check":{"cash_report_table15_total_net_expenditures_FY2026":206498281349.59985,"this_file":208454413316.81995,"difference":1956131967.2200928},"agency_spending":{"total_spending_counted":208454413316.81995,"agencies":187,"left_out_transfers_investments_principal":191511880398.59,"statewide_by_kind":{"Payments for people (Medicaid, benefits)":80874183905.58,"Payments to local governments and schools":51834071368.2,"Staff pay and benefits":34376642496.83,"Highway construction":13103148221.83,"Contracted services":10244933025.69,"Purchases and operations":9318468531.54,"Other":8702965767.15},"top25":[{"agency":"Health and Human Services Commission","Contracted services":1790359180.26,"Highway construction":0.0,"Other":98562927.69999999,"Payments for people (Medicaid, benefits)":65580574055.079994,"Payments to local governments and schools":367254787.99,"Purchases and operations":1020660429.24,"Staff pay and benefits":3405058290.2000003,"Total":72262469670.46999},{"agency":"Texas Education Agency","Contracted services":303283456.92,"Highway construction":0.0,"Other":13582679.79,"Payments for people (Medicaid, benefits)":102367501.85,"Payments to local governments and schools":44632931511.37,"Purchases and operations":6207703.25,"Staff pay and benefits":161619391.16,"Total":45219992244.340004},{"agency":"Texas Department of Transportation","Contracted services":2022429337.04,"Highway construction":13103148221.83,"Other":814912491.34,"Payments for people (Medicaid, benefits)":95061497.08,"Payments to local governments and schools":382546621.71000004,"Purchases and operations":2078341528.96,"Staff pay and benefits":1379040432.6399999,"Total":19875480130.6},{"agency":"Teacher Retirement System of Texas","Contracted services":50736271.580000006,"Highway construction":0.0,"Other":17706400.060000006,"Payments for people (Medicaid, benefits)":811449536.65,"Payments to local governments and schools":0.0,"Purchases and operations":24916157.96,"Staff pay and benefits":8922135300.72,"Total":9826943666.97},{"agency":"Texas Workforce Commission","Contracted services":126789532.54999998,"Highway construction":0.0,"Other":17057112.09,"Payments for people (Medicaid, benefits)":5440057048.81,"Payments to local governments and schools":54157844.870000005,"Purchases and operations":60260832.94,"Staff pay and benefits":411152353.14000005,"Total":6109474724.400001},{"agency":"Texas Department of Criminal Justice","Contracted services":1327960110.79,"Highway construction":0.0,"Other":34691513.69,"Payments for people (Medicaid, benefits)":6043355.51,"Payments to local governments and schools":372393953.91,"Purchases and operations":1080343201.44,"Staff pay and benefits":3124960555.5800004,"Total":5946392690.92},{"agency":"Attorney General","Contracted services":286765510.06,"Highway construction":0.0,"Other":94689796.62000002,"Payments for people (Medicaid, benefits)":4558782516.910001,"Payments to local governments and schools":14008798.73,"Purchases and operations":59244924.419999994,"Staff pay and benefits":441107337.61,"Total":5454598884.35},{"agency":"Department of Family and Protective Services","Contracted services":252434686.75,"Highway construction":0.0,"Other":6705106.569999998,"Payments for people (Medicaid, benefits)":1388967567.45,"Payments to local governments and schools":0.0,"Purchases and operations":92176430.85,"Staff pay and benefits":1027176155.42,"Total":2767459947.04},{"agency":"Public Utility Commission of Texas","Contracted services":4582208.45,"Highway construction":0.0,"Other":2700807407.3,"Payments for people (Medicaid, benefits)":0.0,"Payments to local governments and schools":0.0,"Purchases and operations":1155827.22,"Staff pay and benefits":41358268.19,"Total":2747903711.16},{"agency":"Employees Retirement System of Texas","Contracted services":37852650.59,"Highway construction":0.0,"Other":17422163.56,"Payments for people (Medicaid, benefits)":208408965.82999998,"Payments to local governments and schools":0.0,"Purchases and operations":16866085.4,"Staff pay and benefits":2254227470.91,"Total":2534777336.29},{"agency":"Texas Department of Public Safety","Contracted services":112989667.64999999,"Highway construction":0.0,"Other":157931310.99,"Payments for people (Medicaid, benefits)":1000000.0,"Payments to local governments and schools":3439562.13,"Purchases and operations":533644865.33,"Staff pay and benefits":1407228507.1000001,"Total":2216233913.2},{"agency":"Comptroller-State Fiscal","Contracted services":16533299.600000001,"Highway construction":0.0,"Other":1419567229.55,"Payments for people (Medicaid, benefits)":0.0,"Payments to local governments and schools":758073976.48,"Purchases and operations":2019030.08,"Staff pay and benefits":16359050.86,"Total":2212552586.57},{"agency":"General Land Office","Contracted services":337906147.90000004,"Highway construction":0.0,"Other":112445639.05,"Payments for people (Medicaid, benefits)":22944716.299999997,"Payments to local governments and schools":838081366.1,"Purchases and operations":657746816.23,"Staff pay and benefits":104348282.74000001,"Total":2073472968.3200002},{"agency":"University of Texas at Austin","Contracted services":159654946.62000003,"Highway construction":0.0,"Other":24582892.970000003,"Payments for people (Medicaid, benefits)":127879279.07,"Payments to local governments and schools":0.0,"Purchases and operations":290356992.96999997,"Staff pay and benefits":741273642.6,"Total":1343747754.23},{"agency":"Public Community/Junior Colleges","Contracted services":0.0,"Highway construction":0.0,"Other":0.0,"Payments for people (Medicaid, benefits)":0.0,"Payments to local governments and schools":1276922973.0,"Purchases and operations":0.0,"Staff pay and benefits":0.0,"Total":1276922973.0},{"agency":"Texas Division of Emergency Management","Contracted services":321562665.08,"Highway construction":0.0,"Other":13454004.329999998,"Payments for people (Medicaid, benefits)":263371832.17,"Payments to local governments and schools":428252626.31000006,"Purchases and operations":188136655.43,"Staff pay and benefits":43611066.47,"Total":1258388849.79},{"agency":"Governor-Fiscal","Contracted services":380463529.7700001,"Highway construction":0.0,"Other":186302897.78,"Payments for people (Medicaid, benefits)":207201025.97,"Payments to local governments and schools":439325054.98,"Purchases and operations":6976423.6899999995,"Staff pay and benefits":18530807.41,"Total":1238799739.6000001},{"agency":"Texas Facilities Commission","Contracted services":79611683.02000001,"Highway construction":0.0,"Other":14661562.659999998,"Payments for people (Medicaid, benefits)":0.0,"Payments to local governments and schools":0.0,"Purchases and operations":1035857982.9600002,"Staff pay and benefits":48935383.33,"Total":1179066611.97},{"agency":"Texas Department of Licensing and Regulation","Contracted services":144009045.64000002,"Highway construction":0.0,"Other":854228539.1800001,"Payments for people (Medicaid, benefits)":0.0,"Payments to local governments and schools":0.0,"Purchases and operations":79268743.13999999,"Staff pay and benefits":81160419.11,"Total":1158666747.07},{"agency":"Department of State Health Services","Contracted services":236787102.9600002,"Highway construction":0.0,"Other":10076553.709999999,"Payments for people (Medicaid, benefits)":145046045.96,"Payments to local governments and schools":125748468.01,"Purchases and operations":274435318.8299999,"Staff pay and benefits":338114595.09,"Total":1130208084.5600002},{"agency":"Texas A&M University (Main University)","Contracted services":17275570.650000002,"Highway construction":0.0,"Other":3350113.79,"Payments for people (Medicaid, benefits)":18987973.28,"Payments to local governments and schools":0.0,"Purchases and operations":177829279.64000002,"Staff pay and benefits":783223757.76,"Total":1000666695.12},{"agency":"Department of Information Resources","Contracted services":778466966.6899999,"Highway construction":0.0,"Other":50422462.74000001,"Payments for people (Medicaid, benefits)":0.0,"Payments to local governments and schools":0.0,"Purchases and operations":111462319.41,"Staff pay and benefits":37569546.91,"Total":977921295.7499999},{"agency":"Department of Agriculture","Contracted services":7713306.17,"Highway construction":0.0,"Other":4293548.33,"Payments for people (Medicaid, benefits)":675824425.9899999,"Payments to local governments and schools":84420335.66000001,"Purchases and operations":13931312.990000002,"Staff pay and benefits":64786865.85000001,"Total":850969794.9899999},{"agency":"Texas Water Development Board","Contracted services":22850395.560000002,"Highway construction":0.0,"Other":71964767.44,"Payments for people (Medicaid, benefits)":210947503.82,"Payments to local governments and schools":484795606.14,"Purchases and operations":2450643.4000000004,"Staff pay and benefits":52492086.32,"Total":845501002.6800001},{"agency":"Texas Military Department","Contracted services":251182801.29,"Highway construction":0.0,"Other":13964758.92,"Payments for people (Medicaid, benefits)":6337249.78,"Payments to local governments and schools":0.0,"Purchases and operations":131179829.25,"Staff pay and benefits":420565065.13,"Total":823229704.3699999}]}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n0 = v => Math.round(v).toLocaleString("en-US");
+const bn = v => v >= 1e9 ? "$" + (v / 1e9).toFixed(v >= 1e10 ? 1 : 2) + "B" : "$" + Math.round(v / 1e6).toLocaleString("en-US") + "M";
+const pct = (a, b) => (100 * a / b).toFixed(a / b < 0.01 ? 1 : 0) + "%";
+const PROG = [
+  ["Chapter 380 agreements (cities)", "City deals (Ch. 380)", "var(--c1)"],
+  ["Chapter 381 agreements (counties)", "County deals (Ch. 381)", "var(--c2)"],
+  ["Chapter 312 tax abatements (cities, counties, special districts)", "Tax abatements (Ch. 312)", "var(--c3)"],
+  ["Chapter 313 school value limitations", "School limitations (Ch. 313)", "var(--c4)"],
+  ["JETI school value limitations", "JETI (school districts)", "var(--c5)"],
+];
+const LEN_KEY = {"Chapter 312 tax abatements (cities, counties, special districts)": "Chapter 312 tax abatements", "Chapter 313 school value limitations": "Chapter 313 value limitations"};
+const DOL = [
+  ["Chapter 313 value limitations", "School limitations (Ch. 313)", "var(--c4)"],
+  ["Freeport exemption", "Freeport exemption", "var(--c7)"],
+  ["Pollution control exemption", "Pollution control exemption", "var(--c8)"],
+  ["Medical/biomedical, energy storage and goods-in-transit exemptions", "Other exemptions", "var(--gray)"],
+];
+const KINDS = [
+  ["Payments for people (Medicaid, benefits)", "Payments for people", "var(--c1)"],
+  ["Payments to local governments and schools", "Payments to local governments and schools", "var(--c2)"],
+  ["Staff pay and benefits", "Staff pay and benefits", "var(--c3)"],
+  ["Contracted services", "Contracted services", "var(--c4)"],
+  ["Highway construction", "Highway construction", "var(--c5)"],
+  ["Purchases and operations", "Purchases and operations", "var(--c6)"],
+  ["Other", "Other", "var(--c7)"],
+];
+
+// ---- headline figures
+const C = D.in_force_fy2026_counts, totalDeals = Object.values(C).reduce((a, b) => a + b, 0);
+const local = C[PROG[0][0]] + C[PROG[1][0]] + C[PROG[2][0]];
+const $s = D.school_tax_dollars_tax_year_2025, priced = Object.values($s).reduce((a, b) => a + b, 0);
+const E = D.ending_by_year, by2030 = Object.values(E.series).reduce((a, s) => a + s.slice(0, 5).reduce((x, y) => x + y, 0), 0);
+const AG = D.agency_spending;
+$("title").textContent = `Cities, counties and special districts made ${pct(local, totalDeals)} of Texas business tax deals; only school breaks have a price, ${bn(priced)} in 2025`;
+$("lede").textContent = `Texas had ${n0(totalDeals)} business tax break agreements in force in fiscal year 2026. Cities, counties and special districts made ${n0(local)} of them, and no state registry records what they cost each year. School district breaks are the only ones priced: they removed ${bn(priced)} of school tax in 2025. Most agreements run about ten years, and ${n0(by2030)} end between 2026 and 2030.`;
+$("figs").innerHTML = [
+  [n0(totalDeals), "agreements in force, FY2026"],
+  [bn(priced), "school tax removed by breaks, 2025"],
+  [n0(by2030), "agreements ending 2026–2030"],
+  [bn(AG.total_spending_counted), `state agency spending, FY2026 (${AG.agencies} agencies)`],
+].map(([b, s]) => `<div class="fig1"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+// ---- rings
+function ring(svg, items) {
+  const tot = items.reduce((a, d) => a + d.v, 0), R = 96, r = 58, cx = 100, cy = 100;
+  let a0 = -Math.PI / 2, out = "";
+  items.forEach(d => {
+    if (!d.v) return;
+    const a1 = a0 + 2 * Math.PI * d.v / tot, big = a1 - a0 > Math.PI ? 1 : 0;
+    const p = (rad, a) => (cx + rad * Math.cos(a)).toFixed(2) + "," + (cy + rad * Math.sin(a)).toFixed(2);
+    out += `<path fill="${d.c}" data-tip="${esc(d.tip)}" d="M${p(R, a0)}A${R},${R} 0 ${big} 1 ${p(R, a1)}L${p(r, a1)}A${r},${r} 0 ${big} 0 ${p(r, a0)}Z"/>`;
+    a0 = a1;
+  });
+  out += `<text x="100" y="96" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="22" font-weight="600" fill="var(--ink)">${esc(items.center)}</text><text x="100" y="116" text-anchor="middle" font-size="11" fill="var(--ink2)">${esc(items.centerSub)}</text>`;
+  svg.innerHTML = out;
+}
+const ci = PROG.map(([k, l, c]) => ({v: C[k], c, l, tip: `${l}: ${n0(C[k])} (${pct(C[k], totalDeals)})`}));
+ci.center = n0(totalDeals); ci.centerSub = "agreements";
+ring($("pie-count"), ci);
+$("key-count").innerHTML = ci.map(d => `<li><i style="background:${d.c}"></i><span>${esc(d.l)}</span><b>${n0(d.v)} · ${pct(d.v, totalDeals)}</b></li>`).join("");
+const di = DOL.map(([k, l, c]) => ({v: $s[k], c, l, tip: `${l}: ${bn($s[k])} (${pct($s[k], priced)})`}));
+di.center = bn(priced); di.centerSub = "school tax, 2025";
+ring($("pie-dollars"), di);
+$("key-dollars").innerHTML = di.map(d => `<li><i style="background:${d.c}"></i><span>${esc(d.l)}</span><b>${bn(d.v)} · ${pct(d.v, priced)}</b></li>`).join("") +
+  `<li><i style="background:transparent;border:1px dashed var(--ink2)"></i><span>City and county deals and abatements<em>no yearly dollar figure in any state registry</em></span><b>not reported</b></li>`;
+$("dollar-note").textContent = "Freeport exempts goods shipped out of Texas within 175 days; pollution control exempts equipment used to control air, water or land pollution. Neither has an end date. School limitations end on each agreement's own schedule.";
+$("cc-note").textContent = D.city_county_dollars_note;
+const PH = D.ch380_placeholder_end_date;
+$("len-note").textContent = `Left out: ${n0(PH.agreements)} city and county deals that list ${PH.date.slice(0,4)} as their end date, the registry's stand-in for "no fixed end" (their own terms say they run until obligations are met).`;
+$("ends-note").textContent = `Not shown: ${n0(PH.city)} city and ${n0(PH.county)} county deals with no fixed end date (listed as 31 Dec ${PH.date.slice(0,4)}). "Later" = a stated end date after 2035.`;
+
+// ---- lengths
+const L = D.average_length_years, lmax = Math.max(...Object.values(L).map(x => x.mean));
+$("len").innerHTML = PROG.filter(([k]) => L[LEN_KEY[k] || k]).map(([k, l, c]) => { const x = L[LEN_KEY[k] || k];
+  return `<div class="row"><span>${esc(l)}</span><div class="track" data-tip="${esc(`${l}: median ${x.median} years, average ${x.mean} years (${n0(x.n)} agreements)`)}"><div class="bar" style="width:${100 * x.median / lmax}%;background:${c}"></div><div class="tick" style="left:calc(${100 * x.mean / lmax}% - 1px)"></div></div><span class="num">${x.median} / ${x.mean} yrs</span></div>`; }).join("");
+
+// ---- end dates
+const S = E.series, SK = {"Chapter 312 tax abatements (cities, counties, special districts)": "Chapter 312 tax abatements", "Chapter 313 school value limitations": "Chapter 313 value limitations"};
+$("ends").innerHTML = PROG.filter(([k]) => S[SK[k] || k]).map(([k, l, c]) => { const s = S[SK[k] || k], m = Math.max(...s), later = D.ending_after_2035[SK[k] || k];
+  return `<div class="row"><span>${esc(l)}</span><div class="cols">${s.map((v, i) => `<div style="height:${100 * v / m}%;background:${c}" data-tip="${esc(`${l}, ${E.years[i]}: ${n0(v)}`)}">${v === m || i === 0 ? `<span>${n0(v)}</span>` : ""}</div>`).join("")}</div><span class="num">${later === undefined ? "–" : n0(later)}</span></div>`; }).join("");
+$("yrs").innerHTML = E.years.map(y => `<span>'${String(y).slice(2)}</span>`).join("");
+$("t-ends").innerHTML = `<thead><tr><th>Ending in</th>${E.years.map(y => `<th>${y}</th>`).join("")}<th>Later</th></tr></thead><tbody>` +
+  Object.entries(S).map(([k, s]) => `<tr><td>${esc(k)}</td>${s.map(v => `<td>${n0(v)}</td>`).join("")}<td>${D.ending_after_2035[k] === undefined ? "–" : n0(D.ending_after_2035[k])}</td></tr>`).join("") + "</tbody>";
+
+// ---- agency spending
+const ALL = AG.statewide_by_kind, allTot = AG.total_spending_counted;
+$("ag-sub").textContent = `Net spending by kind, all funds, ${bn(allTot)} in total. Top 25 of ${AG.agencies} agencies shown, longest bar = ${bn(AG.top25[0].Total)}. Transfers between funds, investments and debt principal are left out.`;
+const seg = (vals, tot, scale, name) => KINDS.map(([k, l, c]) => vals[k] > 0 ? `<div style="flex:${vals[k]} 0 0;background:${c}" data-tip="${esc(`${name}: ${l} ${bn(vals[k])} (${pct(vals[k], tot)})`)}"></div>` : "").join("");
+$("ag-all").innerHTML = `<div class="row"><span class="name"><b>All ${AG.agencies} agencies</b></span><div class="stack" style="height:22px">${seg(ALL, allTot, allTot, "All agencies")}</div><span class="num"><b>${bn(allTot)}</b></span></div>`;
+$("ag-legend").innerHTML = KINDS.map(([k, l, c]) => `<span><i style="background:${c}"></i>${esc(l)} ${bn(ALL[k])}</span>`).join("");
+const top = AG.top25, mx = top[0].Total;
+$("ag").innerHTML = top.map(a => `<div class="row"><span class="name" title="${esc(a.agency)}">${esc(a.agency)}</span><div class="stack" style="width:max(3px,${100 * a.Total / mx}%);gap:${a.Total / mx > 0.15 ? 2 : 0}px">${seg(a, a.Total, a.Total, a.agency)}</div><span class="num">${bn(a.Total)}</span></div>`).join("");
+$("t-ag").innerHTML = `<thead><tr><th>Agency</th>${KINDS.map(([, l]) => `<th>${esc(l)}</th>`).join("")}<th>Total</th></tr></thead><tbody>` +
+  top.map(a => `<tr><td>${esc(a.agency)}</td>${KINDS.map(([k]) => `<td>${bn(a[k] || 0)}</td>`).join("")}<td>${bn(a.Total)}</td></tr>`).join("") + "</tbody>";
+$("notes-ag").innerHTML = [
+  `Kinds follow the Comptroller's expenditure categories in the FY2026 Annual Cash Report (Table 15): staff pay and benefits = salaries and wages plus employee benefits; contracted services = professional services and fees plus ${Object.keys(D.objects_moved_to_contracted_services).length} objects the Comptroller files under "other expenditures" whose names say they are bought services (for example purchased contracted services and Statewide Technology Center charges); purchases and operations = supplies, capital outlay, repairs, utilities, rentals, printing, travel and cost of goods sold; other = remaining other expenditures, debt interest, claims and lottery prizes.`,
+  `Left out: ${bn(AG.left_out_transfers_investments_principal)} of interfund transfers, retirement trust payments, investments and debt principal, which move money rather than spend it.`,
+  `Check: the agency file totals ${bn(D.agency_spending_check.this_file)}, ${bn(D.agency_spending_check.difference)} (${(100 * D.agency_spending_check.difference / D.agency_spending_check.cash_report_table15_total_net_expenditures_FY2026).toFixed(1)}%) more than Table 15's net expenditures of ${bn(D.agency_spending_check.cash_report_table15_total_net_expenditures_FY2026)}. Most of the gap is Statewide Technology Center charges and purchased contracted services, which the two Comptroller sources count differently.`,
+  `Includes ${bn(D.agency_spending_esa_row)} of Education Savings Account payments, listed without an object code and placed where Table 15 places them (other expenditures).`,
+  `This is spending, not budgets: what agencies paid out in the fiscal year that ended August 31, 2026.`,
+].map(t => `<li>${esc(t)}</li>`).join("");
+$("notes-count").innerHTML = Object.values(D.in_force_notes).map(t => `<li>${esc(t)}</li>`).join("");
+
+// ---- hover
+const tip = $("tip");
+document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+}
+</script>
+
+</html>

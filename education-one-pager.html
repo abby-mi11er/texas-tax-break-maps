@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEA Contracts One-Pager</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* VOICE work: a policy one-pager, twin of the Economic Development one-pager and the maps
+   IDEA a printed fact sheet: finding as title, five figures, then one panel per question asked
+   PICTURE the no-bid columns by award year (count or dollars), then jumps, one-time buys and bills
+   COLOUR white ground, near-black ink; competitive in grey, the four no-bid kinds in the validated slots 1-4
+   TYPE Space Grotesk + Inter
+   LAYOUT laptop: title and figures, the year chart full width, jumps beside one-time buys, disagreements beside bills; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181d);--panel:light-dark(#f6f7f9,#1b2027);--ink:light-dark(#16202b,#eef1f4);--ink2:light-dark(#55606d,#a3adb8);--line:light-dark(#d9dee5,#313a45);
+ --c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--c8:light-dark(#ec4647,#eb6263);--gray:light-dark(#9aa3ad,#6b7480);
+ --display:"Space Grotesk","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:30ch}
+h2{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 10px;max-width:72ch}
+.lede{color:var(--ink2);font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px}
+.fig1{border-top:3px solid var(--ink);padding-top:8px}
+.fig1 b{display:block;font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:14px;color:var(--ink2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.sub{font-size:14px;color:var(--ink2);margin-bottom:12px}
+.ring{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:430px){.ring{grid-template-columns:minmax(0,1fr)}.ring svg{max-width:220px;margin:0 auto}}
+.ring svg{width:100%;height:auto;display:block}
+.ring path{stroke:var(--panel);stroke-width:2;cursor:default}
+.ring path:hover{opacity:.85}
+.key{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:7px}
+.key li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.key i{width:12px;height:12px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+.key b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.key em{font-style:normal;color:var(--ink2);font-size:13px;display:block}
+.note{font-size:13.5px;color:var(--ink2);margin-top:12px}
+.len{display:grid;gap:12px}
+.len .row{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:22px;background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:4px}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ends{display:grid;gap:14px}
+.ends .row{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:end;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;height:56px;align-items:end}
+.cols div{border-radius:3px 3px 0 0;position:relative;min-height:1px}
+.cols div span{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.3}
+.yrs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;font-size:12px;color:var(--ink2);text-align:center}
+@media(max-width:520px){.yrs span:nth-child(even){visibility:hidden}.cols div span{display:none}.ends .row,.len .row{grid-template-columns:minmax(0,1fr) 4.5em}.ends .row>:first-child,.len .row>:first-child{grid-column:1/-1}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:6px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;transform:translateY(1px)}
+.ag{display:grid;gap:6px}
+.ag .row{display:grid;grid-template-columns:minmax(9em,18em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:13.5px}
+.ag .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stack{display:flex;height:16px;gap:2px}
+.stack div{height:100%;min-width:0}
+.stack div:first-child{border-radius:3px 0 0 3px}.stack div:last-child{border-radius:0 3px 3px 0}
+@media(max-width:600px){.ag .row{grid-template-columns:minmax(0,1fr) 4.5em}.ag .name{grid-column:1/-1;white-space:normal}}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+.fine{font-size:14px;color:var(--ink2)}
+.fine ul{padding-left:20px;margin:6px 0 12px;max-width:80ch}
+.fine li{margin:4px 0}
+.fine h3{font-size:14px;color:var(--ink);margin:14px 0 4px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:13px;z-index:20;max-width:260px}
+
+.seg2{display:inline-flex;gap:6px;margin:4px 0 10px}
+.seg2 button{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yrcols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;height:260px;align-items:end;margin-top:34px}
+.yc{display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start;position:relative}
+.yc>div{width:100%;min-height:0}
+.yc>div+div{border-bottom:2px solid var(--panel)}
+.yc .lab{position:absolute;left:0;right:0;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.yrlab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;font-size:13px;color:var(--ink2);text-align:center;margin-top:6px}
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.item b{font-weight:600}
+.item .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
+.item .d{grid-column:1/-1;color:var(--ink2);font-size:13.5px}
+.dumb{grid-column:1/-1;position:relative;height:14px;margin:2px 0}
+.dumb .ln{position:absolute;top:6px;height:2px;background:var(--line)}
+.dumb .a,.dumb .b{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;transform:translateX(-5px)}
+.dumb .a{background:var(--gray)}.dumb .b{background:var(--c2)}
+.gbar{display:grid;grid-template-columns:minmax(10em,1.4fr) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.gbar .track{height:16px}
+@media(max-width:600px){.gbar{grid-template-columns:minmax(0,1fr) 3em}.gbar>:first-child{grid-column:1/-1}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="title">TEA contracts, 2020 to 2027</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+  <section class="figs" id="figs" aria-label="Key figures"></section>
+
+  <section class="panel">
+    <h2 id="h-yr">How TEA's contracts were bought, by year awarded</h2>
+    <div class="sub" id="yr-sub"></div>
+    <div class="seg2" role="group" aria-label="Measure"><button type="button" id="m-n" aria-pressed="true">Number of contracts</button><button type="button" id="m-v" aria-pressed="false">Dollars</button></div>
+    <div class="legend" id="yr-legend"></div>
+    <div class="yrcols" id="yrcols" role="img" aria-label="Columns of TEA contracts by award year and how they were bought"></div>
+    <div class="yrlab" id="yrlab"></div>
+    <p class="note" id="yr-note"></p>
+  </section>
+
+  <section class="two">
+    <div class="panel">
+      <h2 id="h-j"></h2>
+      <div class="sub">Biggest one-year jumps in what TEA paid on a contract: grey dot = earlier year, orange = next year</div>
+      <div class="list" id="jumps"></div>
+    </div>
+    <div class="panel">
+      <h2 id="h-o"></h2>
+      <div class="sub">Contracts of $1 million or more that ran a year or less, were paid in one fiscal year and were not renewed</div>
+      <div class="list" id="onetime"></div>
+      <p class="note" id="o-note"></p>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="panel">
+      <h2 id="h-d"></h2>
+      <div class="sub">Contracts TEA reported to the Legislative Budget Board as competitively bid whose own documents describe COVID-19 emergency buying</div>
+      <div class="list" id="disagree"></div>
+      <p class="note" id="d-note"></p>
+    </div>
+    <div class="panel">
+      <h2 id="h-b"></h2>
+      <div class="sub" id="b-sub"></div>
+      <div class="list" id="bills" style="gap:10px"></div>
+      <p class="note">Groups 1–5 are about contracting itself. Group 6 bills would have TEA build, buy, run or fund something, which may mean new contracts or grants. Group 7 names TEA without a contracting duty. Each bill's group and quoted text are in the bills spreadsheet.</p>
+    </div>
+  </section>
+
+  <section class="fine">
+    <h2 style="color:var(--ink)">Notes and sources</h2>
+    <ul id="notes"></ul>
+    <h3>Sources</h3>
+    <ul>
+      <li>Legislative Budget Board, Contracts Database: TEA contracts active in fiscal years 2020–2027, with the procurement method TEA reported (downloaded 1 Dec 2026).</li>
+      <li>Texas Comptroller, payments to payees by TEA, fiscal years 2020–2027 (FY2027 through 2 Dec 2026), matched to contracts in the TEA contracts workbook.</li>
+      <li>TEA contract documents posted with each LBB contract record, read in full by agents; every quote checked word for word against the document text.</li>
+      <li>Texas Legislature Online, 90th session bills filed through Dec. 1, 2026; bill text as introduced.</li>
+      <li>Built 2 December 2026.</li>
+    </ul>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+{
+const D = {"built":"2026-12-02","workbook_figures":{"contracts FY2020-2027 (LBB)":1268.0,"value FY2020-2027 (LBB current value)":6023103034.0,"no-bid share of contracts, all":29.1,"no-bid share of value, all":47.7,"no-bid share of contracts, excluding government-to-government":13.4,"no-bid share of value, excluding government-to-government":10.0,"repeated contracts (paid in 2+ full fiscal years after the start-up year, single-contract match)":123.0,"repeated contracts with a 10%+ one-year jump":38.0,"share of repeated contracts with a 10%+ jump":30.9,"one-time $1M+ contracts":4.0,"share of all contracts that are one-time $1M+":0.3,"value of one-time $1M+ contracts":13353821.0},"overall_by_method":{"Competitive bid":{"contracts":899,"value":3149795512.0},"No bid: agreement with another government body":{"contracts":230,"value":2522349574.0},"No bid: emergency":{"contracts":81,"value":326752183.0},"No bid: not an emergency":{"contracts":42,"value":22341519.0},"No bid: direct award":{"contracts":16,"value":1864246.0}},"by_award_year":{"years":[2020,2021,2022,2023,2024,2025,2026,2027],"contracts":{"Competitive bid":[38,58,88,98,142,126,165,58],"No bid: agreement with another government body":[18,17,15,18,42,41,27,3],"No bid: emergency":[17,35,26,1,1,0,1,0],"No bid: not an emergency":[4,7,15,0,0,0,1,0],"No bid: direct award":[0,0,3,1,1,2,6,3]},"value":{"Competitive bid":[21548730.0,592802812.0,153893350.0,97205295.0,339147979.0,795689892.0,200088179.0,31659599.0],"No bid: agreement with another government body":[75258078.0,260501763.0,366224619.0,138703021.0,858443016.0,37345078.0,150447922.0,12576033.0],"No bid: emergency":[45864097.0,164846903.0,114018665.0,100000.0,1882518.0,0.0,40000.0,0.0],"No bid: not an emergency":[1508500.0,5165842.0,7566611.0,0.0,0.0,0.0,380000.0,0.0],"No bid: direct award":[0.0,0.0,286707.0,64388.0,93869.0,357931.0,882183.0,179168.0]},"note":"FY2027 covers awards through the LBB download of 1 Dec 2026 (three months)."},"awarded_before_fy2020_but_active":190,"jumps_top":[{"contract":"4152","vendor":"Cambium Assessment Inc.","purpose":"Assessment APSR","how":"Competitively bid","from_fy":2022,"to_fy":2023,"before":19861728.9,"after":101443410.93,"pct":410.7},{"contract":"4387","vendor":"PUBLIC CONSULTING GROUP INC","purpose":"OER Development and Revision","how":"Competitively bid","from_fy":2023,"to_fy":2024,"before":2967083.25,"after":27231804.84,"pct":817.8},{"contract":"3932","vendor":"EDUCATION SERVICE CENTER REGION 13","purpose":"Open Education Resources: Materials and Review","how":"Competitively bid","from_fy":2021,"to_fy":2022,"before":35533998.7,"after":51889140.92,"pct":46.0},{"contract":"4156","vendor":"COMMUNITIES FOUNDATION OF TEXAS","purpose":"CCRSM Technical Assistance","how":"Competitively bid","from_fy":2022,"to_fy":2023,"before":1772930.0,"after":8667374.0,"pct":388.9},{"contract":"4462","vendor":"SAFAL PARTNERS INC","purpose":"Third-Party Evaluator of Instructional Materials","how":"Competitively bid","from_fy":2025,"to_fy":2026,"before":7991025.87,"after":14471712.53,"pct":81.1},{"contract":"4635","vendor":"REGION 14 EDUCATION SERVICE CENTER","purpose":"RESC Intruder Detection Audit","how":"No bid: agreement with another government body","from_fy":2025,"to_fy":2026,"before":290914.83,"after":6578338.11,"pct":2161.3},{"contract":"4639","vendor":"REGION 18 EDUCATION SERVICE CENTER","purpose":"RESC Intruder Detection Audit","how":"No bid: agreement with another government body","from_fy":2025,"to_fy":2026,"before":671161.17,"after":5688127.78,"pct":747.5},{"contract":"4638","vendor":"REGION 17 EDUCATION SERVICE CENTER","purpose":"RESC Intruder Detection Audit (IDA)","how":"No bid: agreement with another government body","from_fy":2025,"to_fy":2026,"before":50000.0,"after":3999297.93,"pct":7898.6}],"jumps_rows":41,"jumps_contracts":38,"jumps_no_bid_contracts":17,"one_time":[{"contract":"4822","vendor":"REGION 4 EDUCATION SERVICE CENTER","purpose":"Open Education Resources - Reprint and Disposal","how":"No bid: agreement with another government body","value":8402562.0,"award":"2026-05-18"},{"contract":"4148","vendor":"NEWSELA INC","purpose":"THL 3.0 Content -Covid 19","how":"No bid: not an emergency","value":2500000.0,"award":"2020-10-06"},{"contract":"40171","vendor":"XANEDU PUBLISHING INC","purpose":"COVID-19 Instructional Material","how":"No bid: emergency purchase","value":1257059.0,"award":"2020-04-17"},{"contract":"40233","vendor":"HOUGHTON MIFFLIN HARCOURT PUBLISHING CO","purpose":"COVID-19 Instructional Materials","how":"No bid: emergency purchase","value":1194200.0,"award":"2020-05-14"}],"bills":{"total":133,"groups":{"1. TEA's own contracts, vendors and agreements":9,"2. TEA oversight of school district contracts":7,"3. School district contracting rules (no TEA role in the bill)":4,"4. Education savings accounts: vendor approval (Comptroller program; text refers to TEA-approved providers)":19,"5. Statewide rules for state agency contracts (would apply to TEA)":7,"6. TEA must build, buy, run or fund something (may mean new contracts or grants; check the bill)":36,"7. Other bills on TEA (named or filed under a TEA subject; no contracting or new program duty found)":51},"as_of":"Bills filed through 10:10 PM CT, Dec. 1, 2026 (Texas Legislature Online)","of_all_filed":1775},"documents_disagree":[{"contract":"3316","vendor":"NCS PEARSON INC","lbb":"Competitive","documents":1,"value":109129422.0,"document_says":"Amendment 5 was made under emergency procurement authority from the Governor's COVID-19 proclamation of March 13, 2020; the Commissioner checked that he does NOT certify the award process complies with the State Procurement and Contract Management Guide and applicable procurement statutes and rules."},{"contract":"4148","vendor":"NEWSELA INC","lbb":"Non-Comp, Non-Emergency","documents":1,"value":2500000.0,"document_says":"Emergency procurement under the authority provided by Governor Abbott's March 13, 2020 COVID-19 disaster proclamation, which the letter says suspended the requirements to follow the State of Texas Procurement and Contract Management Guide and all applicable procurement statutes, rules, policies and procedures. The Commissioner states he does NOT certify that the award process complied with those r"},{"contract":"4237","vendor":"ESC REGION 10","lbb":"Non-Comp, Interagency","documents":2,"value":152854507.0,"document_says":"Emergency procurement authority under the Governor's COVID-19 proclamation of March 13, 2020 (Commissioner does NOT certify compliance with the Procurement and Contract Management Guide or applicable procurement statutes)"},{"contract":"4382","vendor":"SCHOOLKIT","lbb":"Competitive","documents":1,"value":5228140.0,"document_says":"Awarded under the Governor's COVID-19 disaster procurement authority (proclamation of March 13, 2020, extended through the contract's execution date), which the letter says suspended the usual requirements to comply with the State of Texas Procurement and Contract Management Guide and applicable procurement statutes, rules and policies. The letter does not say whether bids were sought or whether a"},{"contract":"4386","vendor":"CARNEGIE LEARNING INC","lbb":"Competitive","documents":2,"value":5977249.0,"document_says":"Emergency procurement without an RFP number: the contract cover says 'RFP No.: N/A \u2013 COVID-19 Disaster' (p1); the vendor's proposal was submitted to the 'TEA Emergency Procurement for Instructional Materials Development and Revision' (p2, p42). The attached invitation/guidelines (Attachment D, pp41-50) invited vendors to submit proposals of 20 pages or fewer by email by August 1, 2021, with stated"},{"contract":"4387","vendor":"PUBLIC CONSULTING GROUP INC","lbb":"Competitive","documents":3,"value":83057328.0,"document_says":"Award followed disaster procurement authority under Governor Abbott's March 13, 2020 COVID-19 proclamation, which the letter says suspended the normal procurement requirements; the Commissioner checked that he does NOT certify that the award process complies with the State of Texas Procurement and Contract Management Guide and all applicable procurement statutes, rules and conflict-of-interest dis"},{"contract":"4388","vendor":"ZEARN INC","lbb":"Competitive","documents":3,"value":14318667.0,"document_says":"Emergency procurement. Contract face: 'RFP No.: N/A - COVID-19 Disaster'. Order of precedence cites Contractor's proposal to the 'TEA Emergency Procurement for Instructional Materials Development and Revision submitted August 8, 2021'. Attachment D is an emailed 'Dear Vendor' invitation with Guidelines and Criteria (released July 1, 2021; submissions due August 1, 2021; vendor(s) selected for nego"},{"contract":"4824","vendor":"LEARNING ALLY INC","lbb":"Non-Comp, Interagency","documents":1,"value":11000000.0,"document_says":"Competitive request for proposals: RFP 701-25-016, posted on the Electronic State Business Daily on December 3, 2025, with proposals due January 2, 2026. Attachment D to the contract."}],"competitive_in_lbb_but_documents_say_emergency":[{"contract":"3316","vendor":"NCS PEARSON INC","lbb":"Competitive","documents":1,"value":109129422.0,"document_says":"Amendment 5 was made under emergency procurement authority from the Governor's COVID-19 proclamation of March 13, 2020; the Commissioner checked that he does NOT certify the award process complies with the State Procurement and Contract Management Guide and applicable procurement statutes and rules."},{"contract":"4382","vendor":"SCHOOLKIT","lbb":"Competitive","documents":1,"value":5228140.0,"document_says":"Awarded under the Governor's COVID-19 disaster procurement authority (proclamation of March 13, 2020, extended through the contract's execution date), which the letter says suspended the usual requirements to comply with the State of Texas Procurement and Contract Management Guide and applicable procurement statutes, rules and policies. The letter does not say whether bids were sought or whether a"},{"contract":"4386","vendor":"CARNEGIE LEARNING INC","lbb":"Competitive","documents":2,"value":5977249.0,"document_says":"Emergency procurement without an RFP number: the contract cover says 'RFP No.: N/A \u2013 COVID-19 Disaster' (p1); the vendor's proposal was submitted to the 'TEA Emergency Procurement for Instructional Materials Development and Revision' (p2, p42). The attached invitation/guidelines (Attachment D, pp41-50) invited vendors to submit proposals of 20 pages or fewer by email by August 1, 2021, with stated"},{"contract":"4387","vendor":"PUBLIC CONSULTING GROUP INC","lbb":"Competitive","documents":3,"value":83057328.0,"document_says":"Award followed disaster procurement authority under Governor Abbott's March 13, 2020 COVID-19 proclamation, which the letter says suspended the normal procurement requirements; the Commissioner checked that he does NOT certify that the award process complies with the State of Texas Procurement and Contract Management Guide and all applicable procurement statutes, rules and conflict-of-interest dis"},{"contract":"4388","vendor":"ZEARN INC","lbb":"Competitive","documents":3,"value":14318667.0,"document_says":"Emergency procurement. Contract face: 'RFP No.: N/A - COVID-19 Disaster'. Order of precedence cites Contractor's proposal to the 'TEA Emergency Procurement for Instructional Materials Development and Revision submitted August 8, 2021'. Attachment D is an emailed 'Dear Vendor' invitation with Guidelines and Criteria (released July 1, 2021; submissions due August 1, 2021; vendor(s) selected for nego"}],"reading_coverage":{"documents_queued":1362,"readings_written":612,"as_of":"2 Dec 2026, about 2 AM"}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n0 = v => Math.round(v).toLocaleString("en-US");
+const mn = v => v >= 1e9 ? "$" + (v / 1e9).toFixed(2) + "B" : v >= 1e6 ? "$" + (v / 1e6).toFixed(v >= 1e8 ? 0 : 1) + "M" : "$" + Math.round(v / 1e3).toLocaleString("en-US") + "K";
+const F = D.workbook_figures;
+const HOW = [
+  ["Competitive bid", "Competitively bid", "var(--gray)"],
+  ["No bid: agreement with another government body", "No bid: deal with another government body", "var(--c1)"],
+  ["No bid: emergency", "No bid: emergency", "var(--c2)"],
+  ["No bid: not an emergency", "No bid: not an emergency", "var(--c3)"],
+  ["No bid: direct award", "No bid: direct award", "var(--c4)"],
+];
+const tot = F["contracts FY2020-2027 (LBB)"];
+
+$("title").textContent = `${F["no-bid share of contracts, all"]}% of TEA contracts since 2020 were No Bid and they hold ${F["no-bid share of value, all"].toFixed(0)}% of the dollars.`;
+$("lede").textContent = `TEA had ${n0(tot)} contracts in force between fiscal years 2020 and 2027, worth ${mn(F["value FY2020-2027 (LBB current value)"])}. Most no-bid dollars went to deals with other government bodies, led by the Higher Education Coordinating Board, the Department of Information Resources and regional education service centers; leaving those out, ${F["no-bid share of contracts, excluding government-to-government"]}% of contracts and ${F["no-bid share of value, excluding government-to-government"]}% of dollars were not bid. Emergency no-bid buying spiked in 2020–2022 under the COVID-19 disaster declaration.`;
+$("figs").innerHTML = [
+  [`${F["no-bid share of contracts, all"]}%`, `of contracts not bid (${F["no-bid share of value, all"]}% of dollars)`],
+  [`${F["no-bid share of contracts, excluding government-to-government"]}%`, `not bid, leaving out deals with other governments (${F["no-bid share of value, excluding government-to-government"]}% of dollars)`],
+  [`${F["share of repeated contracts with a 10%+ jump"]}%`, `of repeated contracts jumped 10%+ in one year (${n0(F["repeated contracts with a 10%+ one-year jump"])} of ${n0(F["repeated contracts (paid in 2+ full fiscal years after the start-up year, single-contract match)"])})`],
+  [`${F["share of all contracts that are one-time $1M+"]}%`, `one-time contracts of $1M+ (${n0(F["one-time $1M+ contracts"])}, ${mn(F["value of one-time $1M+ contracts"])})`],
+  [n0(D.bills.total), `bills filed so far that touch TEA, of ${n0(D.bills.of_all_filed)} filed`],
+].map(([b, s]) => `<div class="fig1"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+// ---- year columns
+const Y = D.by_award_year;
+let mode = "contracts";
+function drawYears() {
+  const data = Y[mode], yrs = Y.years;
+  const totals = yrs.map((_, i) => HOW.reduce((a, [k]) => a + data[k][i], 0)), mx = Math.max(...totals);
+  $("yrcols").innerHTML = yrs.map((y, i) => {
+    const nb = totals[i] - data[HOW[0][0]][i], share = totals[i] ? Math.round(100 * nb / totals[i]) : 0;
+    const segs = HOW.map(([k, l, c]) => data[k][i] > 0 ? `<div style="height:${100 * data[k][i] / mx}%;background:${c}" data-tip="${esc(`FY${y}, ${l}: ${mode === "contracts" ? n0(data[k][i]) + " contracts" : mn(data[k][i])}`)}"></div>` : "").join("");
+    return `<div class="yc">${segs}<span class="lab" style="bottom:calc(${100 * totals[i] / mx}% + 4px)">${share}%</span></div>`;
+  }).join("");
+  $("yrlab").innerHTML = yrs.map(y => `<span>FY${String(y).slice(2)}${y === 2027 ? "*" : ""}</span>`).join("");
+  $("yr-sub").textContent = `${mode === "contracts" ? "Contracts" : "Contract value (LBB current value)"} by the fiscal year they were awarded. The figure above each column is the no-bid share${mode === "contracts" ? " of contracts" : " of dollars"}.`;
+}
+$("yr-legend").innerHTML = HOW.map(([, l, c]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("");
+[["m-n", "contracts"], ["m-v", "value"]].forEach(([id, m]) => $(id).addEventListener("click", () => { mode = m; $("m-n").setAttribute("aria-pressed", m === "contracts"); $("m-v").setAttribute("aria-pressed", m === "value"); drawYears(); }));
+drawYears();
+$("yr-note").textContent = `*FY2027 is three months (awards through 1 Dec 2026). Another ${n0(D.awarded_before_fy2020_but_active)} contracts were awarded before FY2020 and were still in force; they count in the headline shares but not in these columns.`;
+
+// ---- jumps
+$("h-j").textContent = `${F["share of repeated contracts with a 10%+ jump"]}% of repeated contracts jumped 10% or more in a year`;
+const J = D.jumps_top, jmx = Math.max(...J.map(j => j.after));
+$("jumps").innerHTML = J.map(j => `<div class="item"><span><b>${esc(j.vendor)}</b> · ${esc(j.purpose)}</span><span class="v">+${j.pct.toFixed(0)}%</span>
+  <div class="dumb" data-tip="${esc(`FY${j.from_fy} ${mn(j.before)} → FY${j.to_fy} ${mn(j.after)}`)}"><div class="ln" style="left:${100 * j.before / jmx}%;width:${100 * (j.after - j.before) / jmx}%"></div><div class="a" style="left:${100 * j.before / jmx}%"></div><div class="b" style="left:${100 * j.after / jmx}%"></div></div>
+  <span class="d">FY${j.from_fy} ${mn(j.before)} → FY${j.to_fy} ${mn(j.after)} · ${esc(j.how)} · contract ${esc(j.contract)}</span></div>`).join("");
+
+// ---- one-time
+$("h-o").textContent = `Only ${n0(D.one_time.length)} one-time contracts of $1 million or more`;
+$("onetime").innerHTML = D.one_time.map(o => `<div class="item"><span><b>${esc(o.vendor)}</b> · ${esc(o.purpose)}</span><span class="v">${mn(o.value)}</span><span class="d">Awarded ${esc(o.award)} · ${esc(o.how)} · contract ${esc(o.contract)}</span></div>`).join("");
+$("o-note").textContent = "Six other $1M+ one-year contracts were left out because the same vendor got the same thing again under a new number, such as the Texas Workforce Commission's $11.7 million early childhood school readiness agreement, signed again each year since 2021.";
+
+// ---- disagreements
+const X = D.competitive_in_lbb_but_documents_say_emergency;
+$("h-d").textContent = `${X.length} "competitive" contracts were emergency buys on paper`;
+$("disagree").innerHTML = X.map(x => `<div class="item"><span><b>${esc(x.vendor)}</b> · contract ${esc(x.contract)}</span><span class="v">${mn(x.value)}</span><span class="d">${esc(x.document_says.slice(0, 230))}${x.document_says.length > 220 ? "…" : ""}</span></div>`).join("");
+$("d-note").textContent = `From the ${n0(D.reading_coverage.readings_written)} of ${n0(D.reading_coverage.documents_queued)} TEA contract documents read so far; more may turn up. Values are the LBB's current contract value. The shares above use the LBB's labels as reported.`;
+
+// ---- bills
+const G = D.bills.groups, gmx = Math.max(...Object.values(G));
+$("h-b").textContent = `${n0(D.bills.total)} bills filed so far touch TEA`;
+$("b-sub").textContent = `${D.bills.as_of}, grouped by what the bill would do`;
+$("bills").innerHTML = Object.entries(G).map(([k, v]) => { const i = Number(k.slice(0, 1)); const c = i <= 5 ? "var(--c1)" : "var(--gray)";
+  return `<div class="gbar"><span>${esc(k.replace(/\s*\(.*\)$/, ""))}</span><div class="track"><div class="bar" style="width:${100 * v / gmx}%;background:${c}"></div></div><span class="num"><b>${n0(v)}</b></span></div>`; }).join("");
+
+// ---- notes
+const O = D.overall_by_method;
+$("notes").innerHTML = [
+  `"No bid" is what TEA reported to the Legislative Budget Board: ${HOW.slice(1).map(([k, l]) => `${l.replace("No bid: ", "")} ${n0(O[k].contracts)} contracts (${mn(O[k].value)})`).join("; ")}. Competitively bid: ${n0(O[HOW[0][0]].contracts)} contracts (${mn(O[HOW[0][0]].value)}). Contract values are the LBB's current value.`,
+  `Repeated contracts: ${n0(F["repeated contracts (paid in 2+ full fiscal years after the start-up year, single-contract match)"])} contracts paid in at least two complete fiscal years after their start-up year, where each payment matched exactly one active contract with that payee. A jump compares one complete fiscal year with the next (2020–2026), only where the earlier year was at least $50,000. A jump can reflect an amendment, more work or the timing of invoices.`,
+  `One-time: worth $1 million or more, a term of a year or less, paid in no more than one fiscal year, and no other contract with the same vendor for the same dollar value or purpose (vendor spellings merged). A purchase the LBB lists twice is counted once.`,
+  `Bills: ${n0(D.bills.total)} of the ${n0(D.bills.of_all_filed)} bills and resolutions filed for the 90th session through Dec. 1, 2026, found by searching every bill's introduced text, not only captions.`,
+].map(t => `<li>${esc(t)}</li>`).join("");
+
+const tip = $("tip");
+document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  tip.textContent = t.dataset.tip; tip.hidden = false;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+}
+</script>
+
+</html>
